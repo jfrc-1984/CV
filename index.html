@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hoja de vida — Johan Felipe Romero Castillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="" crossorigin="anonymous">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --dark:#0f172a;
+      --radius:12px;
+      --max-width:980px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--dark);}
+
+    .cv-wrap{
+      max-width:var(--max-width);
+      margin:28px auto;
+      padding:28px;
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 6px 18px rgba(12,15,25,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      overflow:hidden; /* evita que la imagen sobresalga */
+    }
+
+    /* Estilos para la imagen de perfil (usa tanto .photo como .perfil) */
+    .photo,
+    .perfil{
+      width:100%;
+      display:block;
+      border-radius:8px;
+      object-fit:cover;       /* recorta en lugar de deformar */
+      object-position:center; /* centra el rostro */
+      background:#e6eef0;
+      max-height:360px;       /* límite de altura para que no empuje el contenido */
+      height:auto;
+    }
+
+    /* Si quieres una versión cuadrada estricta (opcional) */
+    .perfil--cuadrada{
+      aspect-ratio:1/1;
+      width:100%;
+      height:auto;
+      max-height:420px;
+    }
+
+    .contact-list{list-style:none;padding:0;margin:16px 0 0}
+    .contact-list li{display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--muted);font-size:0.95rem}
+    .contact-list a{color:inherit;text-decoration:none}
+
+    .section-title{font-size:0.95rem;margin:18px 0 8px;color:var(--accent);font-weight:600}
+    .refs p{margin:6px 0;color:var(--muted);font-size:0.95rem}
+
+    /* MAIN */
+    .main{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 6px 18px rgba(12,15,25,0.06)}
+    header.main-header{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    .name{font-size:1.6rem;font-weight:700}
+    .job{color:var(--muted);font-weight:600}
+
+    .profile{color:var(--muted);line-height:1.5;margin-bottom:18px}
+
+    section{margin-bottom:18px}
+    h2{font-size:1.05rem;margin:0 0 10px}
+    .timeline{display:grid;gap:12px}
+    .job-item, .edu-item{background:rgba(14,165,164,0.03);padding:12px;border-radius:8px}
+    .job-item h3, .edu-item h3{margin:0;font-size:1rem}
+    .job-meta{font-size:0.9rem;color:var(--muted);margin-top:6px}
+
+    ul.skills{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+    ul.skills li{background:#eefdfa;border:1px solid rgba(14,165,164,0.08);padding:6px 10px;border-radius:999px;font-weight:600;font-size:0.9rem;color:var(--dark)}
+
+    /* SOFT SKILLS */
+    .soft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .soft-grid ul{list-style:none;padding:0;margin:0}
+    .soft-grid li{margin:6px 0;color:var(--muted)}
+
+    footer.site-footer{text-align:center;color:var(--muted);font-size:0.9rem;margin-top:12px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .cv-wrap{grid-template-columns:1fr;padding:18px}
+      .sidebar{order:2}
+      .main{order:1}
+      .soft-grid{grid-template-columns:repeat(2,1fr)}
+      .photo, .perfil { max-height:280px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="cv-wrap" role="main">
+    <aside class="sidebar" aria-labelledby="contact-title">
+      <!-- usa class="perfil" (o "photo") y pon la ruta correcta de la imagen -->
+      <img class="perfil" src="images/perfil.png" alt="Foto de Johan Felipe Romero Castillo"/>
+
+      <h3 id="contact-title" class="section-title">Contacto</h3>
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-mobile" aria-hidden="true"></i><span>+57 312 495 7226</span></li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>jfrc.empresarial@gmail.com</span></li>
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Cra 72a #57-29s, Colombia</span></li>
+        <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/johan-romero-2411b7388/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><i class="fa-brands fa-github" aria-hidden="true"></i><a href="https://github.com/jfrc-1984" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+
+      <h3 class="section-title">Referencias</h3>
+      <div class="refs">
+        <p>Referencias personales: pendiente</p>
+        <p>Referencias laborales: pendiente</p>
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h1 class="name">Johan Felipe Romero Castillo</h1>
+          <div class="job">Desarrollador de Software</div>
+        </div>
+      </header>
+
+      <section aria-labelledby="perfil">
+        <h2 id="perfil">Perfil Profesional</h2>
+        <p class="profile">Soy desarrollador de software con interés en la creación de aplicaciones web y móviles. Tengo experiencia desarrollando sitios web como freelance para locales y comercios. Busco oportunidades donde pueda aplicar buenas prácticas, aprender nuevas tecnologías y trabajar en equipo.</p>
+      </section>
+
+      <section aria-labelledby="experiencia">
+        <h2 id="experiencia">Experiencia Laboral</h2>
+        <div class="timeline">
+          <article class="job-item" aria-labelledby="job1">
+            <h3 id="job1">Desarrollador Freelance</h3>
+            <div class="job-meta">2025 — Presente • Desarrollo web independiente para locales y comercios</div>
+            <p style="margin-top:8px;color:var(--muted)">Proyectos: sitios web informativos, tiendas básicas y landing pages. Enlace a portfolio disponible bajo petición.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="educacion">
+        <h2 id="educacion">Educación</h2>
+        <div class="timeline">
+          <article class="edu-item">
+            <h3>2024 — 2026 • Tecnólogo en Desarrollo de Software y Aplicativos Móviles</h3>
+            <div class="job-meta">Politécnico Internacional</div>
+          </article>
+          <article class="edu-item">
+            <h3>2022 • Bachiller Académico</h3>
+            <div class="job-meta">Colegio Nuevo Chile I.E.D.</div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills">Hard Skills (Técnicas)</h2>
+        <ul class="skills">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>SQL</li>
+          <li>NoSQL</li>
+          <li>Python</li>
+          <li>Java</li>
+          <li>Métodos Ágiles</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="soft">
+        <h2 id="soft">Soft Skills (Profesionales)</h2>
+        <div class="soft-grid">
+          <div>
+            <h4 style="margin:0 0 8px">Personales</h4>
+            <ul>
+              <li>Organizado</li>
+              <li>Curiosidad intelectual</li>
+              <li>Adaptabilidad</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 8px">Interpersonales</h4>
+            <ul>
+              <li>Trabajo en equipo</li>
+              <li>Comunicación efectiva</li>
+              <li>Feedback constructivo</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 8px">Actitud</h4>
+            <ul>
+              <li>Proactividad</li>
+              <li>Disciplina</li>
+              <li>Compromiso</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; 2025 Johan Romero — Hoja de vida</p>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
